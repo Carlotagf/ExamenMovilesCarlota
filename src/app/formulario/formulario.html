@@ -1,0 +1,33 @@
+<section class="contenedor">
+  <h1>Inscripción de Perros</h1>
+
+  <form [formGroup]="formulario" (ngSubmit)="registrar()">
+
+    <mat-form-field appearance="outline" class="campo-completo">
+      <mat-label>Nombre del perro</mat-label>
+      <input matInput formControlName="nombre" placeholder="Nombre del perro" />
+      @if (nombreControl.invalid && nombreControl.touched) {
+      <mat-error>El nombre del perro es obligatorio</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="campo-completo">
+      <mat-label>Raza</mat-label>
+      <input matInput formControlName="raza" placeholder="Raza del perro" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="campo-completo">
+      <mat-label>Edad</mat-label>
+      <input matInput type="number" formControlName="edad" placeholder="Edad del perro" />
+      @if (edadControl.touched && edadControl.hasError('min')) {
+      <mat-error>La edad no puede ser negativa</mat-error>
+      }
+    </mat-form-field>
+
+    <button mat-flat-button color="primary" type="submit">Registrar perro</button>
+    
+  </form>
+  
+
+  
+</section>

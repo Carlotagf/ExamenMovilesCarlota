@@ -1,0 +1,13 @@
+.bienvenida-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+  text-align: center;
+}
+
+.bienvenida-container h1 {
+  font-size: 2.5rem;
+  color: #3f51b5;
+}

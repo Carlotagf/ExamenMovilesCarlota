@@ -1,0 +1,21 @@
+<section class="contenedor-lista">
+      <h1>Perros Inscritos</h1>
+      <div class="lista-perros">
+        @for (perro of perros; track $index) {
+          <mat-card class="tarjeta-perro">
+            <mat-card-header>
+              <mat-card-title>{{ perro.nombre }}</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <p><strong>Raza:</strong> {{ perro.raza || 'Desconocida' }}</p>
+              <p><strong>Edad:</strong> {{ perro.edad != null ? perro.edad + ' años' : 'Desconocida' }}</p>
+              <button mat-flat-button color="accent" routerLink="/formulario" class="boton-eliminar">Eliminar Perro</button>
+        
+            </mat-card-content>
+          </mat-card>
+        } @empty {
+          <p class="mensaje-vacio">Aún no hay perros registrados. ¡Vete al formulario para añadir uno!</p>
+        }
+        
+      </div>
+    </section>
